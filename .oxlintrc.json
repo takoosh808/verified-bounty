@@ -1,0 +1,237 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": [
+    "typescript",
+    "unicorn",
+    "import",
+    "react",
+    "jsx-a11y",
+    "oxc"
+  ],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error"
+  },
+  "options": {
+    "typeAware": true
+  },
+  "ignorePatterns": [
+    "dist",
+    "build",
+    "coverage",
+    "node_modules"
+  ],
+  "rules": {
+    "typescript/no-explicit-any": "error",
+    "typescript/no-floating-promises": "error",
+    "typescript/no-misused-promises": "error",
+    "typescript/no-unsafe-assignment": "error",
+    "typescript/no-unsafe-member-access": "error",
+    "typescript/no-unsafe-call": "error",
+    "typescript/no-unsafe-return": "error",
+    "typescript/no-unsafe-argument": "error",
+    "typescript/no-non-null-assertion": "error",
+    "typescript/consistent-type-imports": "error",
+    "typescript/switch-exhaustiveness-check": "error",
+    "typescript/strict-boolean-expressions": "error",
+    "import/no-cycle": "error",
+    "import/no-default-export": "error",
+    "no-eval": "error",
+    "no-new-func": "error",
+    "no-implied-eval": "error",
+    "react/rules-of-hooks": "error",
+    "react/exhaustive-deps": "error",
+    "bounty/no-comments": "error",
+    "bounty/no-assertions": "error",
+    "bounty/no-json-parse": "error",
+    "bounty/no-timers": "error",
+    "no-unused-vars": [
+      "error",
+      {
+        "varsIgnorePattern": "^_",
+        "argsIgnorePattern": "^_"
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "src/domain/**/*.ts"
+      ],
+      "rules": {
+        "max-params": [
+          "error",
+          1
+        ],
+        "max-lines-per-function": [
+          "error",
+          {
+            "max": 40,
+            "skipBlankLines": true
+          }
+        ],
+        "complexity": [
+          "error",
+          8
+        ],
+        "max-depth": [
+          "error",
+          3
+        ],
+        "no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "react",
+                "message": "Not allowed in this zone. See AGENTS.md directory map."
+              },
+              {
+                "name": "react-dom",
+                "message": "Not allowed in this zone. See AGENTS.md directory map."
+              },
+              {
+                "name": "pg",
+                "message": "Not allowed in this zone. See AGENTS.md directory map."
+              },
+              {
+                "name": "stripe",
+                "message": "Not allowed in this zone. See AGENTS.md directory map."
+              }
+            ],
+            "patterns": [
+              {
+                "group": [
+                  "node:*"
+                ],
+                "message": "Not allowed in this zone. See AGENTS.md directory map."
+              },
+              {
+                "group": [
+                  "**/server/**"
+                ],
+                "message": "Not allowed in this zone. See AGENTS.md directory map."
+              },
+              {
+                "group": [
+                  "**/client/**"
+                ],
+                "message": "Not allowed in this zone. See AGENTS.md directory map."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "src/client/**/*.{ts,tsx}"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "pg",
+                "message": "Not allowed in this zone. See AGENTS.md directory map."
+              },
+              {
+                "name": "stripe",
+                "message": "Not allowed in this zone. See AGENTS.md directory map."
+              }
+            ],
+            "patterns": [
+              {
+                "group": [
+                  "node:*"
+                ],
+                "message": "Not allowed in this zone. See AGENTS.md directory map."
+              },
+              {
+                "group": [
+                  "**/server/**"
+                ],
+                "message": "Not allowed in this zone. See AGENTS.md directory map."
+              },
+              {
+                "group": [
+                  "**/domain/**"
+                ],
+                "message": "Not allowed in this zone. See AGENTS.md directory map."
+              }
+            ]
+          }
+        ],
+        "bounty/no-effect": "error"
+      }
+    },
+    {
+      "files": [
+        "src/server/**/*.ts"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "react",
+                "message": "Not allowed in this zone. See AGENTS.md directory map."
+              },
+              {
+                "name": "react-dom",
+                "message": "Not allowed in this zone. See AGENTS.md directory map."
+              }
+            ],
+            "patterns": [
+              {
+                "group": [
+                  "**/client/**"
+                ],
+                "message": "Not allowed in this zone. See AGENTS.md directory map."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "**/*.test.ts",
+        "**/*.test.tsx"
+      ],
+      "rules": {
+        "typescript/no-non-null-assertion": "off",
+        "max-lines-per-function": "off"
+      }
+    },
+    {
+      "files": [
+        "*.config.ts"
+      ],
+      "rules": {
+        "import/no-default-export": "off"
+      }
+    },
+    {
+      "files": [
+        "src/shared/parse-json.ts"
+      ],
+      "rules": {
+        "bounty/no-json-parse": "off"
+      }
+    },
+    {
+      "files": [
+        "src/shared/scheduler/**"
+      ],
+      "rules": {
+        "bounty/no-timers": "off"
+      }
+    }
+  ],
+  "jsPlugins": [
+    "./lint/bounty-plugin.js"
+  ]
+}

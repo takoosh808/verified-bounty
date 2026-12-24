@@ -1,0 +1,63 @@
+prefix_rule(
+    pattern = ["git", "push"],
+    decision = "forbidden",
+    justification = "A human pushes. Ask the user to review and push.",
+    match = ["git push origin main"],
+    not_match = ["git status"],
+)
+
+prefix_rule(
+    pattern = ["gh", "pr", "merge"],
+    decision = "forbidden",
+    justification = "Agents never merge.",
+    match = ["gh pr merge 12"],
+)
+
+prefix_rule(
+    pattern = ["gh", "label"],
+    decision = "forbidden",
+    justification = "Only maintainers apply approval labels.",
+    match = ["gh label create x"],
+)
+
+prefix_rule(
+    pattern = ["gh", "api"],
+    decision = "forbidden",
+    justification = "Raw API calls bypass the ruleset. Ask the user.",
+    match = ["gh api repos/o/r/rulesets"],
+)
+
+prefix_rule(
+    pattern = ["git", "reset", "--hard"],
+    decision = "forbidden",
+    justification = "Destructive. Ask the user.",
+    match = ["git reset --hard HEAD~1"],
+)
+
+prefix_rule(
+    pattern = ["rm", "-rf"],
+    decision = "forbidden",
+    justification = "Destructive. Delete specific files instead.",
+    match = ["rm -rf node_modules"],
+)
+
+prefix_rule(
+    pattern = ["git", "commit"],
+    decision = "prompt",
+    justification = "Review the diff before committing.",
+    match = ["git commit -m x"],
+)
+
+prefix_rule(
+    pattern = ["npm", "install"],
+    decision = "prompt",
+    justification = "Dependency changes need human approval.",
+    match = ["npm install zod"],
+)
+
+prefix_rule(
+    pattern = ["npm", "i"],
+    decision = "prompt",
+    justification = "Dependency changes need human approval.",
+    match = ["npm i zod"],
+)

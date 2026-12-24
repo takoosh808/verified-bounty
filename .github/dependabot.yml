@@ -1,0 +1,16 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      lint-and-types:
+        patterns: ["oxlint*", "typescript*", "@types/*", "eslint*"]
+      test:
+        patterns: ["vitest*", "@vitest/*", "fast-check", "@fast-check/*", "@stryker-mutator/*"]
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly

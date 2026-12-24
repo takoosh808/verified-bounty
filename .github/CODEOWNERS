@@ -1,0 +1,17 @@
+/.oxlintrc.json @OWNER
+/tsconfig*.json @OWNER
+/vitest.config.ts @OWNER
+/.dependency-cruiser.cjs @OWNER
+/package.json @OWNER
+/package-lock.json @OWNER
+AGENTS.md @OWNER
+/CLAUDE.md @OWNER
+/scripts/ @OWNER
+/.github/ @OWNER
+/.husky/ @OWNER
+/lint/ @OWNER
+/stryker.config.mjs @OWNER
+/vitest.mutation.config.ts @OWNER
+/.codex/ @OWNER
+/codex-user/ @OWNER
+/.oxlintrc.tooling.json @OWNER

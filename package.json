@@ -1,0 +1,44 @@
+{
+  "name": "verified-bounty",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare": "husky",
+    "lint": "oxlint --type-aware --deny-warnings src tests vitest.config.ts vitest.mutation.config.ts && oxlint --deny-warnings -c .oxlintrc.tooling.json scripts lint .codex stryker.config.mjs .dependency-cruiser.cjs",
+    "check:code": "node scripts/check-code.mjs",
+    "check:structure": "node scripts/check-structure.mjs",
+    "check:protected": "node scripts/check-protected.mjs",
+    "lint:rules": "node scripts/verify-rules.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.domain.json && tsc --noEmit -p tsconfig.client.json && tsc --noEmit -p tsconfig.server.json && tsc --noEmit -p tsconfig.test.json",
+    "deps": "depcruise src --config .dependency-cruiser.cjs",
+    "test": "vitest run --coverage",
+    "verify": "npm run lint:rules && npm run lint:plugin && npm run check:structure && npm run check:code && npm run typecheck && npm run lint && npm run deps && npm run test",
+    "lint:plugin": "node --test lint/bounty-plugin.test.mjs",
+    "test:properties": "vitest run tests/properties",
+    "test:mutation": "stryker run",
+    "ci": "npm run verify && npm run test:properties && npm run test:mutation"
+  },
+  "devDependencies": {
+    "@oxlint/plugins": "^1.99.0",
+    "@stryker-mutator/core": "^10.2.0",
+    "@stryker-mutator/vitest-runner": "^10.2.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "dependency-cruiser": "^18.9.1",
+    "fast-check": "^5.0.1",
+    "husky": "^9.1.7",
+    "oxc-parser": "^0.164.0",
+    "oxlint": "^1.99.0",
+    "oxlint-tsgolint": "^7.1.2000",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  }
+}

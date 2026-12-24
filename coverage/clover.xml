@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<coverage generated="1798083341957" clover="3.2.0">
+  <project timestamp="1798083341958" name="All files">
+    <metrics statements="4" coveredstatements="4" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="1" elements="5" coveredelements="5" complexity="0" loc="4" ncloc="4" packages="1" files="2" classes="2"/>
+    <file name="is-dispute-window-open.ts" path="C:\Users\takoo\verified-bounty\src\domain\dispute\is-dispute-window-open\is-dispute-window-open.ts">
+      <metrics statements="2" coveredstatements="2" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="1"/>
+      <line num="5" count="30004" type="stmt"/>
+      <line num="6" count="30004" type="stmt"/>
+    </file>
+    <file name="is-dispute-window-open.types.ts" path="C:\Users\takoo\verified-bounty\src\domain\dispute\is-dispute-window-open\is-dispute-window-open.types.ts">
+      <metrics statements="2" coveredstatements="2" conditionals="0" coveredconditionals="0" methods="0" coveredmethods="0"/>
+      <line num="3" count="2" type="stmt"/>
+      <line num="10" count="2" type="stmt"/>
+    </file>
+  </project>
+</coverage>
